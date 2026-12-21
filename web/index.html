@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>ContactHub · Справочник</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <strong><i data-icon="book"></i>ContactHub</strong>
+      <div class="tools">
+        <button id="imp"><i data-icon="in"></i>Импорт</button>
+        <button id="exp"><i data-icon="out"></i>Экспорт</button>
+        <button class="blue" id="add">
+          <i data-icon="plus"></i>Новый контакт
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <nav id="nav"></nav>
+        <footer id="account"></footer>
+      </aside>
+      <section>
+        <div class="top">
+          <h2 id="heading"></h2>
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              id="query"
+              type="search"
+              placeholder="Поиск по имени, номеру, тегу"
+          /></label>
+          <div class="sort">
+            <label><input id="all" type="checkbox" /> Выбрать все</label
+            ><button id="order">А → Я</button>
+          </div>
+        </div>
+        <div id="list"></div>
+      </section>
+      <article id="card"></article>
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>

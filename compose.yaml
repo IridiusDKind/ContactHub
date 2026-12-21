@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: contacts
+      APP_PASSWORD: ${APP_PASSWORD:?Run start.command first}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run start.command first}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./role.sh:/docker-entrypoint-initdb.d/02.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d contacts"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  app:
+    image: contacthub-local:1.1
+    pull_policy: never
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      PGHOST: db
+      PGUSER: directory_app
+      PGPASSWORD: ${APP_PASSWORD:?Run start.command first}
+      PGDATABASE: contacts
+      IN_CONTAINER: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  data:

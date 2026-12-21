@@ -1,0 +1,12 @@
+# Only send build inputs, even when a legacy .dockerignore is present.
+*
+!CMakeLists.txt
+!src
+!src/**
+!vendor
+!vendor/**
+!tests
+!tests/formats.cpp
+!web
+!web/**
+!tests/rate_limit.cpp

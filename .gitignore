@@ -1,0 +1,10 @@
+.env*
+.DS_Store
+build/
+*.csv
+*.vcf
+*.log
+ContactHub.html
+node_modules/
+*.zip
+*.tar
